@@ -1,0 +1,50 @@
+
+USE master;
+GO
+
+DECLARE @Ruta NVARCHAR(4000);
+DECLARE @ArchivoBD NVARCHAR(4000);
+DECLARE @ArchivoDW NVARCHAR(4000);
+
+SET @Ruta = CAST(
+    SERVERPROPERTY('InstanceDefaultBackupPath')
+    AS NVARCHAR(4000)
+);
+
+IF RIGHT(@Ruta, 1) <> '\'
+    SET @Ruta = @Ruta + '\';
+
+SET @ArchivoBD = @Ruta +
+    'DataShield360_Respaldo_Final.bak';
+
+SET @ArchivoDW = @Ruta +
+    'DataShield360_DW_Respaldo_Final.bak';
+
+-- 1. RESPALDO DE LA BASE PRINCIPAL
+
+BACKUP DATABASE DataShield360
+TO DISK = @ArchivoBD
+WITH COPY_ONLY, INIT, CHECKSUM, STATS = 10;
+
+-- 2. RESPALDO DEL DATA WAREHOUSE
+
+BACKUP DATABASE DataShield360_DW
+TO DISK = @ArchivoDW
+WITH COPY_ONLY, INIT, CHECKSUM, STATS = 10;
+
+-- 3. VERIFICAR AMBOS RESPALDOS
+
+RESTORE VERIFYONLY
+FROM DISK = @ArchivoBD
+WITH CHECKSUM;
+
+RESTORE VERIFYONLY
+FROM DISK = @ArchivoDW
+WITH CHECKSUM;
+
+-- 4. MOSTRAR UBICACION DE LOS ARCHIVOS
+
+SELECT
+    @ArchivoBD AS Respaldo_Base_Principal,
+    @ArchivoDW AS Respaldo_Data_Warehouse;
+GO

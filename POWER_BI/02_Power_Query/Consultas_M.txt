@@ -1,0 +1,31 @@
+POWER QUERY (M) - CREAR UNA CONSULTA EN BLANCO POR CADA BLOQUE
+Sustituye NOMBRE_SERVIDOR por el resultado de SELECT @@SERVERNAME en SSMS.
+Los nombres a la izquierda deben ser exactamente los indicados.
+
+Nombre: Ventas
+let
+    Origen = Sql.Database("NOMBRE_SERVIDOR", "DataShield360"),
+    Datos = Origen{[Schema="dbo",Item="vw_PBI_Ventas"]}[Data]
+in
+    Datos
+
+Nombre: DetalleVentas
+let
+    Origen = Sql.Database("NOMBRE_SERVIDOR", "DataShield360"),
+    Datos = Origen{[Schema="dbo",Item="vw_PBI_DetalleVentas"]}[Data]
+in
+    Datos
+
+Nombre: Inventario
+let
+    Origen = Sql.Database("NOMBRE_SERVIDOR", "DataShield360"),
+    Datos = Origen{[Schema="dbo",Item="vw_PBI_Inventario"]}[Data]
+in
+    Datos
+
+Nombre: Alertas
+let
+    Origen = Sql.Database("NOMBRE_SERVIDOR", "DataShield360"),
+    Datos = Origen{[Schema="dbo",Item="vw_PBI_Alertas"]}[Data]
+in
+    Datos

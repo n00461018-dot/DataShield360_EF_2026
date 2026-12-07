@@ -1,0 +1,12 @@
+DataShield360_Avance_Parcial/
+└── POWER_BI/
+    ├── 01_SQL/
+    │   └── 01_Vistas_PowerBI.sql
+    ├── 02_Power_Query/
+    │   └── Consultas_M.txt
+    ├── 03_DAX/
+    │   └── Medidas_DAX.txt
+    ├── 04_Guia/
+    │   └── LEEME_PASO_A_PASO.md
+    ├── 07_Evidencias/ (crear al trabajar)
+    └── DataShield360_Dashboard_Avance_Parcial.pbix (guardar desde Power BI Desktop)

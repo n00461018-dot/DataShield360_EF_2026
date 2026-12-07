@@ -1,0 +1,25 @@
+
+USE DataShield360;
+GO
+
+BEGIN TRANSACTION;
+
+-- CONSULTAR PRODUCTO DE PRUEBA
+SELECT *
+FROM dbo.Productos
+WHERE id_producto = 1;
+
+-- MODIFICAR TEMPORALMENTE EL PRECIO
+UPDATE dbo.Productos
+SET precio = 2801
+WHERE id_producto = 1;
+
+-- COMPROBAR REGISTRO DE AUDITORIA
+SELECT *
+FROM dbo.Auditoria
+WHERE nombre_tabla = 'Productos'
+ORDER BY id_auditoria DESC;
+
+-- DESHACER LA MODIFICACION
+ROLLBACK TRANSACTION;
+GO

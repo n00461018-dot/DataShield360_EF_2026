@@ -1,0 +1,21 @@
+-- Crear estas MEDIDAS una por una en Power BI.
+-- Los nombres de tablas deben ser Ventas, DetalleVentas, Inventario y Alertas.
+-- No pegar todas juntas en una sola medida.
+
+Total Ventas = SUM(Ventas[TotalVenta])
+
+Numero Ventas = DISTINCTCOUNT(Ventas[id_venta])
+
+Unidades Vendidas = SUM(DetalleVentas[CantidadVendida])
+
+Productos Distintos Vendidos = DISTINCTCOUNT(DetalleVentas[id_producto])
+
+Stock Disponible = SUM(Inventario[StockActual])
+
+Productos con Stock Bajo = COUNTROWS(FILTER(Inventario, Inventario[EstadoStock] = "Bajo"))
+
+Alertas Pendientes = COUNTROWS(FILTER(Alertas, Alertas[EstadoAlerta] = "Pendiente"))
+
+-- Nota: Total Ventas suma el campo total de la tabla Ventas; incluye todos los estados.
+-- Agrega un segmentador EstadoVenta para seleccionar 'Confirmada', etc.
+-- Si la rúbrica exige SOLO ventas procesadas, habrá que ajustar el filtro y verificar la definición.

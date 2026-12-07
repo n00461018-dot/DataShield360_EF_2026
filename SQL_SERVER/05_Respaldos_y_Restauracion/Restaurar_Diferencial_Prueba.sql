@@ -1,0 +1,9 @@
+
+USE master;
+GO
+
+RESTORE DATABASE DataShield360_Prueba_Cadena
+FROM DISK =
+'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup\DataShield360_DIFF_20261116_234803.bak'
+WITH NORECOVERY, STATS = 10;
+GO

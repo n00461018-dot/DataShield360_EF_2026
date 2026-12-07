@@ -1,0 +1,8 @@
+
+USE master;
+GO
+
+RESTORE FILELISTONLY
+FROM DISK =
+'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup\DataShield360_FULL_20261116_234710.bak';
+GO
